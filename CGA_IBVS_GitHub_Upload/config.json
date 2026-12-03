@@ -1,0 +1,102 @@
+{
+  "log_level": "INFO",
+  "backend": "coppeliasim",
+  "experiments": {
+    "dt": 0.05,
+    "t_max": 20.0,
+    "damping": 0.05,
+    "control_law": "smc",
+    "joint_actuation": "dynamic_position",
+    "smc_lambda": 0.8,
+    "smc_k": 0.5,
+    "smc_boundary": 0.25,
+    "smc_derivative_alpha": 0.25,
+    "smc_derivative_limit": 200.0,
+    "dynamic_max_torque_nm": [
+      150.0,
+      150.0,
+      150.0,
+      50.0,
+      50.0,
+      50.0
+    ],
+    "max_joint_speed": 0.35,
+    "max_v": 0.04,
+    "max_w": 0.15,
+    "initial": {
+      "mode": "joints",
+      "values": [
+        [
+          3.5,
+          10.75,
+          51.75,
+          -45,
+          -99.5,
+          7.5
+        ],
+        [
+          7,
+          14,
+          51,
+          -49,
+          -106,
+          0
+        ],
+        [
+          7,
+          14,
+          64,
+          -80,
+          -99,
+          -14
+        ],
+        [
+          7,
+          28,
+          64,
+          -109,
+          -101,
+          30
+        ],
+        [
+          -7,
+          1,
+          54,
+          -33,
+          -80,
+          30
+        ]
+      ]
+    },
+    "target": {
+      "mode": "camera_pose",
+      "value": [
+        -0.11,
+        0.5027,
+        0.679,
+        -0.5,
+        -0.5,
+        -0.5,
+        0.5
+      ]
+    },
+    "no_motion_steps": 80,
+    "no_motion_command_threshold": 0.001,
+    "no_motion_position_threshold": 1e-08,
+    "stop_simulation_on_exit": true,
+    "stop_timeout_s": 5.0,
+    "max_joint_target_lead_rad": 0.12,
+    "enable_global_dynamics": true,
+    "disable_ur5_model_scripts": true,
+    "auto_repair_dynamic_scene": true,
+    "dynamic_preflight_probe": true,
+    "dynamic_probe_joint_index": 1,
+    "dynamic_probe_delta_rad": 0.03,
+    "dynamic_probe_steps": 12,
+    "dynamic_probe_min_motion_rad": 1e-05
+  },
+  "methods": [
+    "CGA_PROPOSED",
+    "CLASSICAL_POLAR"
+  ]
+}
